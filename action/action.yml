@@ -1,0 +1,140 @@
+name: "ArgusAI Code Review"
+description: "Multi-agent AI code review — security, quality, performance, coverage."
+author: "Biswadeep Roy"
+
+branding:
+  icon: "eye"
+  color: "purple"
+
+inputs:
+  github-token:
+    description: "GitHub token with PR comment permissions. Defaults to GITHUB_TOKEN."
+    required: false
+    default: ${{ github.token }}
+
+  openai-api-key:
+    description: "OpenAI API key for the LLM-backed agents."
+    required: true
+
+  llm-model:
+    description: "LLM model identifier (litellm-compatible). Default: gpt-4o-mini."
+    required: false
+    default: "gpt-4o-mini"
+
+  fail-on-severity:
+    description: "Fail the workflow if findings of this severity or higher exist. One of: critical, high, medium, low, nit, none."
+    required: false
+    default: "high"
+
+outputs:
+  verdict:
+    description: "APPROVE | REQUEST_CHANGES | COMMENT"
+    value: ${{ steps.argus.outputs.verdict }}
+
+  findings_count:
+    description: "Total findings raised."
+    value: ${{ steps.argus.outputs.findings_count }}
+
+  blocking_count:
+    description: "Critical + high severity findings."
+    value: ${{ steps.argus.outputs.blocking_count }}
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: Resolve PR metadata
+      id: pr
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
+      run: |
+        if [ "$EVENT_NAME" != "pull_request" ] && [ "$EVENT_NAME" != "pull_request_target" ]; then
+          echo "ArgusAI must be triggered by a pull_request event. Got: $EVENT_NAME" >&2
+          exit 78
+        fi
+
+        echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+        echo "pr=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+        echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+        echo "base=$BASE_SHA" >> "$GITHUB_OUTPUT"
+
+    - name: Install ArgusAI
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+
+        # Install from a published wheel or the action's pinned source.
+        # bundled requirements.txt keeps the action self-contained.
+        pip install -e "${{ github.action_path }}/.." || pip install argus-ai
+
+    - name: Run review
+      id: argus
+      shell: bash
+      env:
+        GITHUB_PAT: ${{ inputs.github-token }}
+        OPENAI_API_KEY: ${{ inputs.openai-api-key }}
+        LLM_MODEL: ${{ inputs.llm-model }}
+        APP_ENV: "production"
+
+        # Disable the dashboard DB writes when running as an action.
+        DATABASE_URL: "sqlite+aiosqlite:///:memory:"
+        SYNC_DATABASE_URL: "sqlite:///:memory:"
+
+        SECRET_KEY: "action-runtime-only-not-used-for-anything-persistent-12345"
+        GITHUB_WEBHOOK_SECRET: "action-runtime-not-used"
+
+      run: |
+        set -e
+
+        OUT=$(argus review --repo "${{ steps.pr.outputs.repo }}" --pr "${{ steps.pr.outputs.pr }}" --post)
+
+        echo "$OUT" > argus-review.json
+
+        VERDICT=$(python -c "import json; print(json.load(open('argus-review.json')).get('verdict','COMMENT'))")
+
+        COUNT=$(python -c "import json; print(len(json.load(open('argus-review.json')).get('findings',[])))")
+
+        BLOCK=$(python -c "import json; d=json.load(open('argus-review.json')); print(sum(1 for f in d.get('findings',[]) if f.get('severity') in ('critical','high')))")
+
+        echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+        echo "findings_count=$COUNT" >> "$GITHUB_OUTPUT"
+        echo "blocking_count=$BLOCK" >> "$GITHUB_OUTPUT"
+
+    - name: Enforce severity gate
+      shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on-severity }}
+        VERDICT: ${{ steps.argus.outputs.verdict }}
+        BLOCK: ${{ steps.argus.outputs.blocking_count }}
+
+      run: |
+        case "$FAIL_ON" in
+
+          none)
+            exit 0
+            ;;
+
+          critical|high)
+            if [ "${BLOCK:-0}" -gt 0 ]; then
+              echo "Failing: $BLOCK blocking finding(s)."
+              exit 1
+            fi
+            ;;
+
+          medium|low|nit)
+            # Stricter gate would require parsing the JSON for that severity.
+            python -c "import json,sys; d=json.load(open('argus-review.json')); \
+            order={'critical':0,'high':1,'medium':2,'low':3,'nit':4}; \
+            gate=order['$FAIL_ON']; \
+            bad=[f for f in d.get('findings',[]) if order.get(f['severity'],4) <= gate]; \
+            print('findings at or above gate:', len(bad)); \
+            sys.exit(1 if bad else 0)"
+            ;;
+
+        esac

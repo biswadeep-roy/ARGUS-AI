@@ -1,0 +1,152 @@
+<svg width="100%" viewBox="0 0 960 620" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>ArgusAI Streamlit dashboard — recent reviews with verdict distribution</title>
+  <desc>Dashboard showing 247 reviews, 42 blocking findings, 1329 total findings, 1.2 min median completion, recent activity table, and verdicts bar chart</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="620" fill="#f5f5f5"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="200" height="620" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.5"/>
+
+  <!-- Sidebar brand -->
+  <text x="20" y="38" font-family="sans-serif" font-size="17" font-weight="600" fill="#1a1a1a">ArgusAI</text>
+  <text x="20" y="56" font-family="sans-serif" font-size="11" fill="#999">biswadeep@example.com</text>
+
+  <!-- Sidebar nav -->
+  <rect x="8" y="74" width="184" height="32" rx="6" fill="#ede9fe"/>
+  <text x="22" y="95" font-family="sans-serif" font-size="13" font-weight="600" fill="#5b21b6">History</text>
+
+  <text x="22" y="133" font-family="sans-serif" font-size="13" fill="#555">Trigger review</text>
+  <text x="22" y="162" font-family="sans-serif" font-size="13" fill="#555">Settings</text>
+
+  <!-- Sign out -->
+  <text x="22" y="598" font-family="sans-serif" font-size="13" fill="#888">Sign out</text>
+
+  <!-- Main content area -->
+  <rect x="200" y="0" width="760" height="620" fill="#f8f8f8"/>
+
+  <!-- Page title -->
+  <text x="228" y="44" font-family="sans-serif" font-size="20" font-weight="600" fill="#111">Recent reviews</text>
+  <text x="228" y="64" font-family="sans-serif" font-size="13" fill="#888">All pull requests reviewed across your installed repositories.</text>
+
+  <!-- Stat cards row -->
+  <!-- Card 1: Reviews -->
+  <rect x="228" y="82" width="166" height="72" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="0.5"/>
+  <text x="244" y="104" font-family="sans-serif" font-size="12" fill="#888">Reviews</text>
+  <text x="244" y="136" font-family="sans-serif" font-size="28" font-weight="600" fill="#111">247</text>
+
+  <!-- Card 2: Blocking findings -->
+  <rect x="406" y="82" width="166" height="72" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="0.5"/>
+  <text x="422" y="104" font-family="sans-serif" font-size="12" fill="#888">Blocking findings</text>
+  <text x="422" y="136" font-family="sans-serif" font-size="28" font-weight="600" fill="#dc2626">42</text>
+
+  <!-- Card 3: Total findings -->
+  <rect x="584" y="82" width="166" height="72" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="0.5"/>
+  <text x="600" y="104" font-family="sans-serif" font-size="12" fill="#888">Total findings</text>
+  <text x="600" y="136" font-family="sans-serif" font-size="28" font-weight="600" fill="#111">1,329</text>
+
+  <!-- Card 4: Median completion -->
+  <rect x="762" y="82" width="166" height="72" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="0.5"/>
+  <text x="778" y="104" font-family="sans-serif" font-size="12" fill="#888">Median completion</text>
+  <text x="778" y="136" font-family="sans-serif" font-size="28" font-weight="600" fill="#111">1.2 min</text>
+
+  <!-- Recent activity section -->
+  <text x="228" y="182" font-family="sans-serif" font-size="15" font-weight="600" fill="#111">Recent activity</text>
+
+  <!-- Table header -->
+  <rect x="228" y="194" width="700" height="32" rx="0" fill="#f3f4f6"/>
+  <text x="244" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">REPO</text>
+  <text x="500" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">PR</text>
+  <text x="560" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">VERDICT</text>
+  <text x="700" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">FINDINGS</text>
+  <text x="790" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">BLOCKING</text>
+  <text x="868" y="215" font-family="sans-serif" font-size="12" font-weight="600" fill="#666">CREATED</text>
+
+  <!-- Row 1 -->
+  <rect x="228" y="226" width="700" height="34" fill="#ffffff"/>
+  <line x1="228" y1="260" x2="928" y2="260" stroke="#f0f0f0" stroke-width="0.5"/>
+  <text x="244" y="248" font-family="sans-serif" font-size="13" fill="#333">biswadeep-roy/payments-svc</text>
+  <text x="500" y="248" font-family="sans-serif" font-size="13" fill="#555">#284</text>
+  <rect x="556" y="234" width="120" height="20" rx="4" fill="#fef2f2"/>
+  <text x="616" y="248" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#dc2626">REQUEST_CHANGES</text>
+  <text x="720" y="248" font-family="sans-serif" font-size="13" fill="#333">7</text>
+  <text x="808" y="248" font-family="sans-serif" font-size="13" fill="#333">2</text>
+  <text x="868" y="248" font-family="sans-serif" font-size="13" fill="#999">2 minutes ago</text>
+
+  <!-- Row 2 -->
+  <rect x="228" y="260" width="700" height="34" fill="#fafafa"/>
+  <line x1="228" y1="294" x2="928" y2="294" stroke="#f0f0f0" stroke-width="0.5"/>
+  <text x="244" y="282" font-family="sans-serif" font-size="13" fill="#333">biswadeep-roy/web-frontend</text>
+  <text x="500" y="282" font-family="sans-serif" font-size="13" fill="#555">#1842</text>
+  <rect x="556" y="268" width="80" height="20" rx="4" fill="#fffbeb"/>
+  <text x="596" y="282" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#d97706">COMMENT</text>
+  <text x="720" y="282" font-family="sans-serif" font-size="13" fill="#333">3</text>
+  <text x="808" y="282" font-family="sans-serif" font-size="13" fill="#333">0</text>
+  <text x="868" y="282" font-family="sans-serif" font-size="13" fill="#999">14 minutes ago</text>
+
+  <!-- Row 3 -->
+  <rect x="228" y="294" width="700" height="34" fill="#ffffff"/>
+  <line x1="228" y1="328" x2="928" y2="328" stroke="#f0f0f0" stroke-width="0.5"/>
+  <text x="244" y="316" font-family="sans-serif" font-size="13" fill="#333">biswadeep-roy/argus-ai</text>
+  <text x="500" y="316" font-family="sans-serif" font-size="13" fill="#555">#56</text>
+  <rect x="556" y="302" width="72" height="20" rx="4" fill="#f0fdf4"/>
+  <text x="592" y="316" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#16a34a">APPROVE</text>
+  <text x="720" y="316" font-family="sans-serif" font-size="13" fill="#333">0</text>
+  <text x="808" y="316" font-family="sans-serif" font-size="13" fill="#333">0</text>
+  <text x="868" y="316" font-family="sans-serif" font-size="13" fill="#999">1 hour ago</text>
+
+  <!-- Row 4 -->
+  <rect x="228" y="328" width="700" height="34" fill="#fafafa"/>
+  <line x1="228" y1="362" x2="928" y2="362" stroke="#f0f0f0" stroke-width="0.5"/>
+  <text x="244" y="350" font-family="sans-serif" font-size="13" fill="#333">biswadeep-roy/data-pipeline</text>
+  <text x="500" y="350" font-family="sans-serif" font-size="13" fill="#555">#91</text>
+  <rect x="556" y="336" width="120" height="20" rx="4" fill="#fef2f2"/>
+  <text x="616" y="350" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#dc2626">REQUEST_CHANGES</text>
+  <text x="720" y="350" font-family="sans-serif" font-size="13" fill="#333">12</text>
+  <text x="808" y="350" font-family="sans-serif" font-size="13" fill="#333">4</text>
+  <text x="868" y="350" font-family="sans-serif" font-size="13" fill="#999">3 hours ago</text>
+
+  <!-- Row 5 -->
+  <rect x="228" y="362" width="700" height="34" fill="#ffffff"/>
+  <text x="244" y="384" font-family="sans-serif" font-size="13" fill="#333">biswadeep-roy/api-gateway</text>
+  <text x="500" y="384" font-family="sans-serif" font-size="13" fill="#555">#312</text>
+  <rect x="556" y="370" width="72" height="20" rx="4" fill="#f0fdf4"/>
+  <text x="592" y="384" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#16a34a">APPROVE</text>
+  <text x="720" y="384" font-family="sans-serif" font-size="13" fill="#333">2</text>
+  <text x="808" y="384" font-family="sans-serif" font-size="13" fill="#333">0</text>
+  <text x="868" y="384" font-family="sans-serif" font-size="13" fill="#999">5 hours ago</text>
+
+  <!-- Chart section -->
+  <text x="228" y="422" font-family="sans-serif" font-size="15" font-weight="600" fill="#111">Verdicts (last 30 days)</text>
+
+  <!-- Chart area -->
+  <rect x="228" y="432" width="700" height="168" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="0.5"/>
+
+  <!-- Y-axis labels -->
+  <text x="248" y="450" font-family="sans-serif" font-size="11" fill="#999">200</text>
+  <text x="248" y="492" font-family="sans-serif" font-size="11" fill="#999">150</text>
+  <text x="248" y="534" font-family="sans-serif" font-size="11" fill="#999">100</text>
+  <text x="252" y="570" font-family="sans-serif" font-size="11" fill="#999">50</text>
+  <text x="256" y="590" font-family="sans-serif" font-size="11" fill="#999">0</text>
+
+  <!-- Y-axis grid lines -->
+  <line x1="272" y1="447" x2="918" y2="447" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="272" y1="489" x2="918" y2="489" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="272" y1="531" x2="918" y2="531" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="272" y1="573" x2="918" y2="573" stroke="#f0f0f0" stroke-width="0.5"/>
+
+  <!-- APPROVE bar (188 out of 200 = 94% of chart height ~120px) -->
+  <rect x="360" y="455" width="100" height="128" rx="3" fill="#16a34a"/>
+  <text x="410" y="450" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#333">188</text>
+  <text x="410" y="598" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555">APPROVE</text>
+
+  <!-- COMMENT bar (17 out of 200 = 8.5% ~ 11px) -->
+  <rect x="556" y="572" width="100" height="11" rx="3" fill="#d97706"/>
+  <text x="606" y="567" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#333">17</text>
+  <text x="606" y="598" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555">COMMENT</text>
+
+  <!-- REQUEST_CHANGES bar (42 out of 200 = 21% ~ 27px) -->
+  <rect x="752" y="556" width="100" height="27" rx="3" fill="#dc2626"/>
+  <text x="802" y="551" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#333">42</text>
+  <text x="802" y="598" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555">REQUEST_CHANGES</text>
+</svg>

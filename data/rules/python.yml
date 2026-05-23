@@ -1,0 +1,51 @@
+# Custom semgrep rules used by ArgusAI in addition to `--config=auto`.
+# Run locally: `semgrep --config data/rules/python.yml src/`
+
+rules:
+  - id: argus.python.no-print-in-prod-code
+
+    pattern: print($X)
+
+    message: |
+      Use a structured logger instead of `print()` in library code. Bare prints
+      are not searchable, not levelled, and litter production logs.
+
+    severity: WARNING
+
+    languages: [python]
+
+    paths:
+      include:
+        - "src/**"
+
+      exclude:
+        - "tests/**"
+        - "scripts/**"
+
+  - id: argus.python.no-broad-except
+
+    pattern: |
+      try:
+        ...
+      except Exception:
+        ...
+
+    message: |
+      Catching `Exception` swallows real bugs. Catch the narrowest exception
+      that you can recover from, log the rest, and let the unknown propagate.
+
+    severity: WARNING
+
+    languages: [python]
+
+  - id: argus.python.no-shell-true
+
+    pattern: subprocess.$FN(..., shell=True, ...)
+
+    message: |
+      `shell=True` invites shell injection. Pass arguments as a list and let
+      the kernel handle quoting.
+
+    severity: ERROR
+
+    languages: [python]

@@ -1,0 +1,111 @@
+<svg width="100%" viewBox="0 0 900 540" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>ArgusAI CLI demo — argus review running a six-agent code review</title>
+  <desc>Terminal window showing argus review command output with six agents completing analysis and posting REQUEST_CHANGES verdict to GitHub</desc>
+
+  <!-- Terminal window -->
+  <rect x="0" y="0" width="900" height="540" rx="10" fill="#1a1a1a"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="900" height="36" rx="10" fill="#2a2a2a"/>
+  <rect x="0" y="18" width="900" height="18" fill="#2a2a2a"/>
+
+  <!-- Traffic lights -->
+  <circle cx="20" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="40" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="60" cy="18" r="6" fill="#27c93f"/>
+
+  <!-- Title bar text -->
+  <text x="450" y="23" text-anchor="middle" font-family="monospace" font-size="13" fill="#888">~ — argus review</text>
+
+  <!-- Terminal content -->
+  <!-- Command line -->
+  <text x="24" y="68" font-family="monospace" font-size="13.5" fill="#27c93f">$</text>
+  <text x="38" y="68" font-family="monospace" font-size="13.5" fill="#e0e0e0"> argus review --repo biswadeep-roy/payments-svc --pr 284 --post</text>
+
+  <!-- Crew started log -->
+  <text x="24" y="94" font-family="monospace" font-size="13" fill="#666">·</text>
+  <text x="34" y="94" font-family="monospace" font-size="13" fill="#888">[01:42:03]</text>
+  <text x="110" y="94" font-family="monospace" font-size="13" fill="#aaa"> crew_started analysis_id=8c4a...  repo=biswadeep-roy/payments-svc  pr=284</text>
+
+  <!-- Separator line -->
+  <line x1="24" y1="106" x2="876" y2="106" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Agent 1 -->
+  <text x="24" y="130" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="130" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 1/6  Diff Architect         </text>
+  <text x="290" y="130" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="130" font-family="monospace" font-size="13.5" fill="#888">   12 files · 4 risky calls · tree-sitter ok</text>
+
+  <!-- Agent 2 -->
+  <text x="24" y="157" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="157" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 2/6  Security Auditor       </text>
+  <text x="290" y="157" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="157" font-family="monospace" font-size="13.5" fill="#ff5f56">   2 critical</text>
+  <text x="446" y="157" font-family="monospace" font-size="13.5" fill="#888"> · </text>
+  <text x="462" y="157" font-family="monospace" font-size="13.5" fill="#ffbd2e">1 high</text>
+  <text x="516" y="157" font-family="monospace" font-size="13.5" fill="#888">    semgrep + bandit + secrets</text>
+
+  <!-- Agent 3 -->
+  <text x="24" y="184" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="184" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 3/6  Code Quality Critic    </text>
+  <text x="290" y="184" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="184" font-family="monospace" font-size="13.5" fill="#ffbd2e">   1 medium</text>
+  <text x="434" y="184" font-family="monospace" font-size="13.5" fill="#888"> · 4 nits    ruff + radon</text>
+
+  <!-- Agent 4 -->
+  <text x="24" y="211" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="211" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 4/6  Test Coverage Analyst  </text>
+  <text x="290" y="211" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="211" font-family="monospace" font-size="13.5" fill="#ffbd2e">   3 untested symbols</text>
+
+  <!-- Agent 5 -->
+  <text x="24" y="238" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="238" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 5/6  Performance Reviewer   </text>
+  <text x="290" y="238" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="238" font-family="monospace" font-size="13.5" fill="#888">   no antipatterns</text>
+
+  <!-- Agent 6 -->
+  <text x="24" y="265" font-family="monospace" font-size="13.5" fill="#888">▸</text>
+  <text x="38" y="265" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> 6/6  Senior Synthesizer     </text>
+  <text x="290" y="265" font-family="monospace" font-size="13.5" fill="#27c93f">done</text>
+  <text x="348" y="265" font-family="monospace" font-size="13.5" fill="#888">   review composed</text>
+
+  <!-- Separator -->
+  <line x1="24" y1="278" x2="876" y2="278" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Posting line -->
+  <text x="24" y="300" font-family="monospace" font-size="13" fill="#888">[01:42:41]</text>
+  <text x="110" y="300" font-family="monospace" font-size="13" fill="#aaa"> posting review to GitHub via installation token...</text>
+
+  <!-- Verdict line -->
+  <text x="24" y="324" font-family="monospace" font-size="13.5" fill="#27c93f">✓</text>
+  <text x="40" y="324" font-family="monospace" font-size="13.5" font-weight="bold" fill="#e0e0e0"> Review posted with 7 inline comments.  Verdict:        </text>
+  <text x="452" y="324" font-family="monospace" font-size="13.5" font-weight="bold" fill="#ff5f56">REQUEST_CHANGES</text>
+
+  <!-- Duration -->
+  <text x="24" y="348" font-family="monospace" font-size="13" fill="#888">[01:42:43]</text>
+  <text x="110" y="348" font-family="monospace" font-size="13" fill="#aaa"> crew_completed duration_seconds=39.8</text>
+
+  <!-- JSON output -->
+  <text x="24" y="380" font-family="monospace" font-size="13.5" fill="#e0e0e0">{</text>
+  <text x="24" y="403" font-family="monospace" font-size="13.5" fill="#888">    "id"              :</text>
+  <text x="196" y="403" font-family="monospace" font-size="13.5" fill="#27c93f"> "8c4a52b3-..."</text>
+  <text x="308" y="403" font-family="monospace" font-size="13.5" fill="#888">,</text>
+  <text x="24" y="426" font-family="monospace" font-size="13.5" fill="#888">    "verdict"         :</text>
+  <text x="196" y="426" font-family="monospace" font-size="13.5" fill="#ff5f56"> "REQUEST_CHANGES"</text>
+  <text x="340" y="426" font-family="monospace" font-size="13.5" fill="#888">,</text>
+  <text x="24" y="449" font-family="monospace" font-size="13.5" fill="#888">    "findings"        :</text>
+  <text x="196" y="449" font-family="monospace" font-size="13.5" fill="#aaa"> [ 7 items ]</text>
+  <text x="282" y="449" font-family="monospace" font-size="13.5" fill="#888">,</text>
+  <text x="24" y="472" font-family="monospace" font-size="13.5" fill="#888">    "blocking"        :</text>
+  <text x="196" y="472" font-family="monospace" font-size="13.5" fill="#aaa"> 3</text>
+  <text x="207" y="472" font-family="monospace" font-size="13.5" fill="#888">,</text>
+  <text x="24" y="495" font-family="monospace" font-size="13.5" fill="#888">    "duration_seconds" :</text>
+  <text x="196" y="495" font-family="monospace" font-size="13.5" fill="#aaa"> 39.83</text>
+  <text x="240" y="495" font-family="monospace" font-size="13.5" fill="#888">,</text>
+  <text x="24" y="518" font-family="monospace" font-size="13.5" fill="#e0e0e0">}</text>
+
+  <!-- Cursor -->
+  <text x="24" y="518" font-family="monospace" font-size="13.5" fill="#27c93f">  $</text>
+  <rect x="56" y="506" width="9" height="14" fill="#e0e0e0" opacity="0.8"/>
+</svg>

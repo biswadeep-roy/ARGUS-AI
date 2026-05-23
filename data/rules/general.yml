@@ -1,0 +1,18 @@
+rules:
+  - id: argus.generic.no-hardcoded-localhost
+
+    pattern-either:
+      - pattern: "127.0.0.1"
+      - pattern: "localhost"
+
+    message: Hardcoded localhost address — use configuration instead.
+
+    severity: INFO
+
+    languages: [python, javascript, typescript, go]
+
+    paths:
+      exclude:
+        - "tests/**"
+        - "**/*.md"
+        - "**/.env*"

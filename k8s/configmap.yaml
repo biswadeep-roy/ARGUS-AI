@@ -1,0 +1,24 @@
+apiVersion: v1
+
+kind: ConfigMap
+
+metadata:
+  name: argus-config
+  namespace: argus-ai
+
+data:
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+  APP_LOG_LEVEL: "INFO"
+
+  ALLOWED_ORIGINS: "https://argus.example.com"
+
+  LLM_MODEL: "gpt-4o-mini"
+
+  REDIS_URL: "redis://argus-redis:6379/0"
+
+  CELERY_BROKER_URL: "redis://argus-redis:6379/1"
+
+  CELERY_RESULT_BACKEND: "redis://argus-redis:6379/2"
+
+  GITHUB_API_URL: "https://api.github.com"

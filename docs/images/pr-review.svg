@@ -1,0 +1,94 @@
+<svg width="100%" viewBox="0 0 960 640" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>ArgusAI PR review — changes requested on feat(auth): add SSO login flow #284</title>
+  <desc>GitHub pull request showing ArgusAI bot requesting changes with 2 critical findings: SQL injection and hardcoded AWS key, plus 1 medium and 5 nits</desc>
+
+  <!-- Page background -->
+  <rect x="0" y="0" width="960" height="640" fill="#f6f8fa"/>
+
+  <!-- GitHub header bar -->
+  <rect x="0" y="0" width="960" height="48" fill="#24292f"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="15" font-weight="700" fill="#ffffff">GitHub</text>
+  <text x="80" y="30" font-family="sans-serif" font-size="14" fill="#8b949e">biswadeep-roy / payments-svc</text>
+
+  <!-- Main card -->
+  <rect x="40" y="66" width="880" height="554" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="0.5"/>
+
+  <!-- PR title -->
+  <text x="64" y="106" font-family="sans-serif" font-size="20" font-weight="600" fill="#1f2328">feat(auth): add SSO login flow</text>
+  <text x="558" y="106" font-family="sans-serif" font-size="20" fill="#57606a">#284</text>
+
+  <!-- Status badges row -->
+  <rect x="64" y="116" width="130" height="22" rx="11" fill="#cf222e"/>
+  <text x="129" y="131" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#ffffff">● Changes requested</text>
+  <text x="210" y="131" font-family="sans-serif" font-size="12" fill="#57606a">opened by biswadeep-roy · 4 commits · 12 files changed</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="152" x2="920" y2="152" stroke="#d0d7de" stroke-width="0.5"/>
+
+  <!-- Bot avatar + name row -->
+  <circle cx="80" cy="178" r="16" fill="#6e40c9"/>
+  <text x="80" y="183" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">A</text>
+  <text x="106" y="176" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">argusai-bot</text>
+  <text x="195" y="176" font-family="sans-serif" font-size="13" fill="#57606a">requested changes 2 minutes ago</text>
+
+  <!-- Review box -->
+  <rect x="64" y="195" width="832" height="380" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="0.5"/>
+
+  <!-- Review header -->
+  <rect x="64" y="195" width="832" height="36" rx="6" fill="#f6f8fa"/>
+  <rect x="64" y="213" width="832" height="18" fill="#f6f8fa"/>
+  <text x="84" y="218" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">ArgusAI review — changes requested</text>
+
+  <line x1="64" y1="231" x2="896" y2="231" stroke="#d0d7de" stroke-width="0.5"/>
+
+  <text x="84" y="256" font-family="sans-serif" font-size="13" fill="#57606a">I found 2 blocking issues. Please address before merge.</text>
+
+  <!-- BLOCKING section label -->
+  <text x="84" y="284" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">Blocking</text>
+
+  <!-- Finding 1: SQL Injection -->
+  <rect x="84" y="294" width="792" height="66" rx="4" fill="#fff8f8" stroke="#fca5a5" stroke-width="0.5"/>
+  <rect x="84" y="294" width="4" height="66" rx="2" fill="#dc2626"/>
+  <rect x="96" y="302" width="64" height="18" rx="3" fill="#fef2f2"/>
+  <text x="128" y="315" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">CRITICAL</text>
+  <text x="168" y="315" font-family="sans-serif" font-size="12" fill="#57606a">src/auth/db.py:42</text>
+  <text x="96" y="338" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2328">Possible SQL injection — f-string in execute()</text>
+  <text x="556" y="338" font-family="sans-serif" font-size="11" fill="#888">semgrep · formatted-sql-query</text>
+  <text x="96" y="355" font-family="sans-serif" font-size="12" fill="#57606a">Use a parameterised query: cur.execute('SELECT * FROM users WHERE id = %s', (user_id,))</text>
+
+  <!-- Finding 2: AWS key -->
+  <rect x="84" y="368" width="792" height="66" rx="4" fill="#fff8f8" stroke="#fca5a5" stroke-width="0.5"/>
+  <rect x="84" y="368" width="4" height="66" rx="2" fill="#dc2626"/>
+  <rect x="96" y="376" width="64" height="18" rx="3" fill="#fef2f2"/>
+  <text x="128" y="389" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#dc2626">CRITICAL</text>
+  <text x="168" y="389" font-family="sans-serif" font-size="12" fill="#57606a">src/auth/config.py:7</text>
+  <text x="96" y="412" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2328">Hardcoded AWS access key committed</text>
+  <text x="400" y="412" font-family="sans-serif" font-size="11" fill="#888">argus.secret_scanner · aws_access_key</text>
+  <text x="96" y="429" font-family="sans-serif" font-size="12" fill="#57606a">Rotate immediately. Remove from history (git-filter-repo). Move to a secret manager.</text>
+
+  <!-- WORTH FIXING section -->
+  <text x="84" y="458" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">Worth fixing</text>
+
+  <!-- Medium finding -->
+  <rect x="84" y="468" width="792" height="40" rx="4" fill="#fffdf0" stroke="#fde68a" stroke-width="0.5"/>
+  <rect x="84" y="468" width="4" height="40" rx="2" fill="#d97706"/>
+  <rect x="96" y="476" width="56" height="18" rx="3" fill="#fffbeb"/>
+  <text x="124" y="489" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#d97706">MEDIUM</text>
+  <text x="160" y="489" font-family="sans-serif" font-size="12" fill="#57606a">src/auth/login.py:88</text>
+  <text x="96" y="501" font-family="sans-serif" font-size="12" fill="#1f2328">High cyclomatic complexity in login_handler (CC=18) — consider extracting helpers.</text>
+
+  <!-- NITS section -->
+  <text x="84" y="526" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">Nits (5)</text>
+  <text x="84" y="544" font-family="sans-serif" font-size="12" fill="#57606a">Broad except Exception in db.py:54 · Unused import in routes.py · print() in auth.py:103 · 2 more</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="558" x2="896" y2="558" stroke="#d0d7de" stroke-width="0.5"/>
+  <text x="84" y="576" font-family="sans-serif" font-size="12" fill="#57606a">Generated by</text>
+  <text x="167" y="576" font-family="sans-serif" font-size="12" font-weight="600" fill="#1f2328">ArgusAI v0.1.0</text>
+  <text x="254" y="576" font-family="sans-serif" font-size="12" fill="#57606a"> · 6 agents · semgrep + bandit + ruff + radon</text>
+  <text x="84" y="593" font-family="sans-serif" font-size="12" fill="#57606a">Verdict logic: any CRITICAL/HIGH triggers REQUEST_CHANGES</text>
+
+  <!-- View in dashboard button -->
+  <rect x="762" y="562" width="134" height="28" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="0.5"/>
+  <text x="829" y="580" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1f2328">View in dashboard</text>
+</svg>

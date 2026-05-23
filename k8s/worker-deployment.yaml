@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: argus-worker
+  namespace: argus-ai
+
+  labels:
+    app: argus-worker
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: argus-worker
+
+  template:
+    metadata:
+      labels:
+        app: argus-worker
+
+    spec:
+      containers:
+        - name: worker
+
+          image: ghcr.io/biswadeep-roy/argus-ai/worker:latest
+
+          imagePullPolicy: IfNotPresent
+
+          envFrom:
+            - configMapRef:
+                name: argus-config
+
+            - secretRef:
+                name: argus-secrets
+
+          resources:
+            requests:
+              cpu: "300m"
+              memory: "1Gi"
+
+            limits:
+              cpu: "2"
+              memory: "4Gi"

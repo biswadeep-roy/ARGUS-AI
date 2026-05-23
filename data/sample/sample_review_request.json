@@ -1,0 +1,7 @@
+{
+  "repo_full_name": "biswadeep-roy/example-repo",
+  "pr_number": 1,
+  "installation_id": 12345,
+  "head_sha": "abc123def456abc123def456abc123def456abcd",
+  "base_sha": "111222333444555666777888999aaabbbcccdddd"
+}
